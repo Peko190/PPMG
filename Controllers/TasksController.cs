@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using TaskPlannerMini.Models;
 using TaskPlannerMiniData.Enums;
 using TaskPlannerMiniServices.Contracts;
 
@@ -16,9 +17,12 @@ namespace TaskPlannerMini.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var tasks = await _taskService.GetAll();
+            var model = new TasksIndexViewModel
+            {
+                Tasks = await _taskService.GetAll()
+            };
 
-            return View(tasks);
+            return View(model);
         }
 
         public async Task<IActionResult> Create()

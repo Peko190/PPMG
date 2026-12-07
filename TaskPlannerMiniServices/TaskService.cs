@@ -3,6 +3,7 @@ using TaskPlannerMiniData;
 using TaskPlannerMiniData.Entities;
 using TaskPlannerMiniData.Enums;
 using TaskPlannerMiniServices.Contracts;
+using TaskPlannerMiniServices.DTOs.Tasks;
 
 namespace TaskPlannerMiniServices
 {
@@ -15,12 +16,20 @@ namespace TaskPlannerMiniServices
             _db = context;
         }
 
-        public Task<List<TaskItem>> GetAll()
+        public Task<List<TaskListDto>> GetAll()
         {
             return _db.Tasks
-                .Include(t => t.Category)
-                .Include(t => t.User)
                 .OrderBy(t => t.DueDate)
+                .Select(t => new TaskListDto
+                {
+                    TaskId = t.Id,
+                    Title = t.Title,
+                    CategoryName = t.Category.Name,
+                    UserName = t.User.Name,
+                    DueDate = t.DueDate,
+                    Priority = t.Priority,
+                    Status = t.Status
+                })
                 .ToListAsync();
         }
 

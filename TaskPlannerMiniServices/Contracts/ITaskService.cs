@@ -1,11 +1,12 @@
 ﻿using TaskPlannerMiniData.Entities;
 using TaskPlannerMiniData.Enums;
+using TaskPlannerMiniServices.DTOs.Tasks;
 
 namespace TaskPlannerMiniServices.Contracts
 {
     public interface ITaskService
     {
-        Task<List<TaskItem>> GetAll();
+        Task<List<TaskListDto>> GetAll();
 
         Task<List<Category>> GetCategories();
 

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<TaskPlannerMiniData.Entities.TaskItem>
+﻿@model TasksIndexViewModel
 @{
     ViewData["Title"] = "Задачи";
 }
@@ -7,7 +7,7 @@
 
 <a asp-controller="Tasks" asp-action="Create" class="btn btn-primary">Добави нова задача</a>
 
-@if (!Model.Any())
+@if (!Model.Tasks.Any())
 {
     <p>Все още няма добавени задачи.</p>
 }
@@ -16,6 +16,7 @@ else
     <table class="table table-striped">
         <thead>
             <tr>
+                <th>№</th>
                 <th>Заглавие</th>
                 <th>Категория</th>
                 <th>Потребител</th>
@@ -25,12 +26,13 @@ else
             </tr>
         </thead>
         <tbody>
-            @foreach (var task in Model)
+            @foreach (var task in Model.Tasks)
             {
                 <tr>
+                    <td>@task.TaskId</td>
                     <td>@task.Title</td>
-                    <td>@task.Category.Name</td>
-                    <td>@task.User.Name</td>
+                    <td>@task.CategoryName</td>
+                    <td>@task.UserName</td>
                     <td>@task.DueDate.ToString("dd.MM.yyyy")</td>
                     <td>@task.Priority</td>
                     <td>@task.Status</td>
