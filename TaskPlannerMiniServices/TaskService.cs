@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TaskPlannerMiniData;
 using TaskPlannerMiniData.Entities;
-using TaskPlannerMiniData.Enums;
 using TaskPlannerMiniServices.Contracts;
 using TaskPlannerMiniServices.DTOs.Tasks;
 
@@ -47,24 +46,22 @@ namespace TaskPlannerMiniServices
                 .ToListAsync();
         }
 
-        public async Task Create(
-            string title,
-            string? description,
-            DateTime dueDate,
-            TaskPriority priority,
-            TaskStatuss status,
-            int categoryId,
-            int userId)
+        public Task<bool> TaskExists(string title, int userId)
+        {
+            return _db.Tasks.AnyAsync(t => t.UserId == userId && t.Title == title);
+        }
+
+        public async Task Create(TasksCreateDto dto)
         {
             var task = new TaskItem
             {
-                Title = title,
-                Description = description,
-                DueDate = dueDate,
-                Priority = priority,
-                Status = status,
-                CategoryId = categoryId,
-                UserId = userId
+                Title = dto.Title,
+                Description = dto.Description,
+                DueDate = dto.DueDate,
+                Priority = dto.Priority,
+                Status = dto.Status,
+                CategoryId = dto.CategoryId,
+                UserId = dto.UserId
             };
 
             _db.Tasks.Add(task);

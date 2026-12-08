@@ -1,5 +1,4 @@
 ﻿using TaskPlannerMiniData.Entities;
-using TaskPlannerMiniData.Enums;
 using TaskPlannerMiniServices.DTOs.Tasks;
 
 namespace TaskPlannerMiniServices.Contracts
@@ -12,13 +11,8 @@ namespace TaskPlannerMiniServices.Contracts
 
         Task<List<User>> GetUsers();
 
-        Task Create(
-            string title,
-            string? description,
-            DateTime dueDate,
-            TaskPriority priority,
-            TaskStatuss status,
-            int categoryId,
-            int userId);
+        Task<bool> TaskExists(string title, int userId);
+
+        Task Create(TasksCreateDto dto);
     }
 }

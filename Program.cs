@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TaskPlannerMiniData;
 using TaskPlannerMiniServices;
@@ -15,7 +16,12 @@ namespace TaskPlannerMini.Web
                 options.UseSqlServer(
                     builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            builder.Services.AddControllersWithViews();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
+
+            builder.Services.AddAutoMapper(cfg => { }, typeof(Program));
 
             builder.Services.AddScoped<ITaskService, TaskService>();
 
